@@ -38,6 +38,7 @@ import {
 import { toast } from "@/components/ui/toast"
 import { AbMark, getAbMarkSVG } from "@/components/brand/ab-mark"
 import { getAbWordmarkSVG } from "@/components/brand/ab-wordmark"
+import { scrollToSectionId } from "@/components/smooth-hash-scroll"
 import { trackBookmarkClick } from "@/features/bookmark/lib/analytics"
 import { getBookmarkExternalHref } from "@/features/bookmark/lib/bookmark-link"
 import type { BookmarkPreview } from "@/features/bookmark/types"
@@ -87,8 +88,8 @@ const MENU_LINKS: CommandLinkItem[] = [
 
 const PORTFOLIO_LINKS: CommandLinkItem[] = [
   {
-    title: "About",
-    href: "/#about",
+    title: "Hello",
+    href: "/#hello",
     kind: "page",
     icon: <TextInitialIcon />,
   },
@@ -197,6 +198,11 @@ export function CommandMenu({
 
       if (openInNewTab) {
         window.open(href, "_blank", "noopener")
+      } else if (href.startsWith("/#") && window.location.pathname === "/") {
+        const id = href.slice(2)
+        if (!scrollToSectionId(id)) {
+          router.push(href)
+        }
       } else {
         router.push(href)
       }

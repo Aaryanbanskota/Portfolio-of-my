@@ -1,4 +1,3 @@
-import type { Route } from "next"
 import {
   ArrowRightIcon,
   CalendarCheck2Icon,
@@ -27,7 +26,7 @@ const FEATURED_PROJECTS: FeaturedProjectCardData[] = [
     subtitle:
       "Local-first desktop developer platform for running, monitoring, and troubleshooting local dev projects.",
     tags: ["Rust", "React", "TypeScript"],
-    href: "/#projects" as Route,
+    href: "#projects",
     icon: <TerminalSquareIcon />,
   },
   {
@@ -36,7 +35,7 @@ const FEATURED_PROJECTS: FeaturedProjectCardData[] = [
     subtitle:
       "Secure file-sharing web app powered by React, Supabase, Dexie/IndexedDB, and client-side encryption.",
     tags: ["React", "Supabase", "IndexedDB"],
-    href: "/#projects" as Route,
+    href: "#projects",
     icon: <FileLock2Icon />,
   },
   {
@@ -45,7 +44,7 @@ const FEATURED_PROJECTS: FeaturedProjectCardData[] = [
     subtitle:
       "Healthcare-focused information web app that won First Place at Godavari Hacks.",
     tags: ["1st Place", "Healthcare", "Full-Stack"],
-    href: "/#projects" as Route,
+    href: "#projects",
     icon: <HeartPulseIcon />,
   },
   {
@@ -54,7 +53,7 @@ const FEATURED_PROJECTS: FeaturedProjectCardData[] = [
     subtitle:
       "Offline-first Flutter productivity & communication ecosystem with AD/BS calendar, tasks, notes, wallet tracker, VoIP, P2P messaging, widgets & biometric shield.",
     tags: ["Flutter", "Offline-First", "VoIP & P2P"],
-    href: "/#projects" as Route,
+    href: "#projects",
     icon: <CalendarCheck2Icon />,
   },
 ]

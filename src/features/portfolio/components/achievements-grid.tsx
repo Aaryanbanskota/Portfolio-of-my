@@ -1,4 +1,3 @@
-import type { Route } from "next"
 import { ArrowRightIcon } from "lucide-react"
 
 import { cn } from "@/lib/utils"
@@ -18,56 +17,56 @@ const ID = "achievements"
 const ACHIEVEMENTS: {
   id: string
   title: string
-  href: Route
+  href: string
   badge?: "new" | "updated"
 }[] = [
   {
     id: "godavari-hacks",
     title: "Godavari Hacks 1st",
-    href: "/#recognition" as Route,
+    href: "#recognition",
     badge: "new",
   },
   {
     id: "birtamod-intern",
     title: "Municipality Intern",
-    href: "/#experience" as Route,
+    href: "#experience",
   },
   {
     id: "madan-bhandari",
     title: "Madan Bhandari Webathon",
-    href: "/#recognition" as Route,
+    href: "#recognition",
   },
   {
     id: "wcbt-hackathon",
     title: "WCBT Hackathon",
-    href: "/#recognition" as Route,
+    href: "#recognition",
   },
   {
     id: "pull-shark",
     title: "Pull Shark ×2",
-    href: "/#recognition" as Route,
+    href: "#recognition",
     badge: "updated",
   },
   {
     id: "quickdraw-yolo",
     title: "Quickdraw & YOLO",
-    href: "/#recognition" as Route,
+    href: "#recognition",
   },
   {
     id: "fifty-repos",
     title: "50+ Public Repos",
-    href: "/#numbers" as Route,
+    href: "#numbers",
     badge: "new",
   },
   {
     id: "class-12-cs",
     title: "Class 12 Science CS",
-    href: "/#education" as Route,
+    href: "#education",
   },
   {
     id: "five-years-code",
     title: "~5 Years Coding",
-    href: "/#hello" as Route,
+    href: "#hello",
   },
 ]
 

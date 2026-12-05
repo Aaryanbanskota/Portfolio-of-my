@@ -1,5 +1,3 @@
-import type { Route } from "next"
-import Link from "next/link"
 import { BoxIcon } from "lucide-react"
 
 import { cn } from "@/lib/utils"
@@ -9,7 +7,7 @@ export type FeaturedProjectCardData = {
   title: string
   subtitle: string
   tags: string[]
-  href: Route
+  href: string
   icon?: React.ReactNode
 }
 
@@ -57,13 +55,13 @@ export function FeaturedProjectCard({
       </div>
 
       <Heading className="px-2 pt-1 font-heading text-base/snug font-medium text-balance">
-        <Link
+        <a
           href={project.href}
           className="underline-offset-4 group-hover/block:underline"
         >
           <span className="absolute inset-0" aria-hidden />
           {project.title}
-        </Link>
+        </a>
       </Heading>
     </div>
   )

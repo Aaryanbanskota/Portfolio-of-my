@@ -8,6 +8,7 @@ import { Toaster } from "@/components/ui/toast"
 import { TooltipProvider } from "@/components/ui/tooltip"
 import { GitHubFaviconSync } from "@/components/github-favicon-sync"
 import { KeyboardShortcuts } from "@/components/keyboard-shortcuts"
+import { SmoothHashScroll } from "@/components/smooth-hash-scroll"
 import { USER } from "@/features/portfolio/data/user"
 
 export function Providers({ children }: { children: React.ReactNode }) {
@@ -31,6 +32,7 @@ export function Providers({ children }: { children: React.ReactNode }) {
 
           <KeyboardShortcuts />
           <GitHubFaviconSync src={USER.avatar} />
+          <SmoothHashScroll />
         </ProgressProvider>
 
         <Toaster />

@@ -1,15 +1,15 @@
-import Link from "next/link"
-
 import { cn } from "@/lib/utils"
 import { IconTile } from "@/components/ui/icon-tile"
 
 export function ComponentItem({
   className,
+  href,
   ...props
-}: React.ComponentProps<typeof Link>) {
+}: Omit<React.ComponentProps<"a">, "href"> & { href: string }) {
   return (
-    <Link
+    <a
       data-slot="component-item"
+      href={href}
       className={cn(
         "flex items-center gap-2 p-4 pr-2 transition-[background-color] ease-out hover:bg-accent-muted",
         "outline-none focus-visible:inset-ring-2 focus-visible:inset-ring-ring/50",

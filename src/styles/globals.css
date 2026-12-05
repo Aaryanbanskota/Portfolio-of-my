@@ -557,6 +557,10 @@
     @apply bg-selection text-selection-foreground;
   }
 
+  html {
+    @apply scroll-smooth motion-reduce:scroll-auto;
+  }
+
   body {
     @apply bg-background text-foreground antialiased;
     font-synthesis-weight: none;
