@@ -1,0 +1,12 @@
+allowBuilds:
+  core-js: false
+  msw: false
+  protobufjs: false
+  puppeteer: false
+  sharp: false
+minimumReleaseAge: 1440
+minimumReleaseAgeExclude:
+  - 'torph'
+overrides:
+  '@types/react': 19.3.3
+  '@types/react-dom': 19.3.0
