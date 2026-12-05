@@ -29,9 +29,9 @@ export const USER: User = {
   about: `- I’m a software developer from Birtamod, Jhapa, Nepal with approximately five years of hands-on coding experience building web applications, mobile apps, backend services, and developer tools.
 - I work across modern JavaScript and TypeScript frameworks (React, Next.js), Flutter and Dart mobile development, Python (FastAPI, Flax) and Node.js backends, and databases like Supabase and MongoDB.
 - First-place winner at **Godavari Hacks** with **Afnocare**, and previously interned at the **Birtamod Municipality government office** supporting networking operations and building a Flutter directory app for local residents.`,
-  avatar: "/images/avatar.jpg",
-  avatarOutline: "/images/avatar.jpg",
-  avatarMonochrome: "/images/avatar.jpg",
+  avatar: "https://avatars.githubusercontent.com/Aaryanbanskota",
+  avatarOutline: "https://avatars.githubusercontent.com/Aaryanbanskota",
+  avatarMonochrome: "https://avatars.githubusercontent.com/Aaryanbanskota",
   ogImage:
     "/og/simple?title=Aaryan%20Banskota&description=Software%20Developer%20%E2%80%A2%20Full-Stack%20%26%20Mobile%20Development",
   ogVideo: "",

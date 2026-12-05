@@ -2,6 +2,10 @@ import { spawnSync } from "node:child_process"
 import { cpSync, existsSync, rmSync } from "node:fs"
 import { join } from "node:path"
 
+import { generateCircularFavicons } from "./generate-favicon.mjs"
+
+await generateCircularFavicons()
+
 const nextBin = join(
   process.cwd(),
   "node_modules",

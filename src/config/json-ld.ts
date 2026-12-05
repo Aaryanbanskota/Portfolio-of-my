@@ -19,7 +19,9 @@ export const personJsonLd: Person = {
   identifier: USER.username,
   description: SITE_INFO.description,
   jobTitle: USER.jobTitle,
-  image: `${SITE_INFO.url}${USER.avatar}`,
+  image: USER.avatar.startsWith("http")
+    ? USER.avatar
+    : `${SITE_INFO.url}${USER.avatar}`,
   url: SITE_INFO.url,
   homeLocation: {
     "@type": "Place",

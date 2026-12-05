@@ -43,9 +43,16 @@ async function getVCardPhoto(avatarPath: string) {
       const filePath = join(process.cwd(), "public", avatarPath.slice(1))
       buffer = await readFile(filePath)
     } else {
-      const res = await fetch(avatarPath)
-      if (!res.ok) return null
-      buffer = Buffer.from(await res.arrayBuffer())
+      try {
+        const res = await fetch(avatarPath, {
+          signal: AbortSignal.timeout(5000),
+        })
+        if (!res.ok) throw new Error("Failed to fetch avatar")
+        buffer = Buffer.from(await res.arrayBuffer())
+      } catch {
+        const fallbackPath = join(process.cwd(), "public/images/avatar.jpg")
+        buffer = await readFile(fallbackPath)
+      }
     }
 
     if (buffer.length === 0) return null

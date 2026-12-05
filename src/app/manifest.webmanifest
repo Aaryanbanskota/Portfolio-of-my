@@ -4,14 +4,14 @@
   "description": "Software developer building web applications, mobile apps, backend services, and developer tools.",
   "icons": [
     {
-      "src": "/favicon.svg",
-      "type": "image/svg+xml",
-      "sizes": "any",
+      "src": "/favicon.png",
+      "type": "image/png",
+      "sizes": "64x64",
       "purpose": "any"
     },
     {
-      "src": "/apple-touch-icon.svg",
-      "type": "image/svg+xml",
+      "src": "/apple-touch-icon.png",
+      "type": "image/png",
       "sizes": "180x180",
       "purpose": "any"
     }

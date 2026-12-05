@@ -6,7 +6,9 @@ import { ThemeProvider } from "next-themes"
 
 import { Toaster } from "@/components/ui/toast"
 import { TooltipProvider } from "@/components/ui/tooltip"
+import { GitHubFaviconSync } from "@/components/github-favicon-sync"
 import { KeyboardShortcuts } from "@/components/keyboard-shortcuts"
+import { USER } from "@/features/portfolio/data/user"
 
 export function Providers({ children }: { children: React.ReactNode }) {
   return (
@@ -28,6 +30,7 @@ export function Providers({ children }: { children: React.ReactNode }) {
           <TooltipProvider>{children}</TooltipProvider>
 
           <KeyboardShortcuts />
+          <GitHubFaviconSync src={USER.avatar} />
         </ProgressProvider>
 
         <Toaster />

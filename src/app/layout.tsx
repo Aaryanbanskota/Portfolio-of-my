@@ -62,21 +62,14 @@ export const metadata: Metadata = {
   icons: {
     icon: [
       {
-        url: "/favicon.svg",
-        sizes: "any",
-        type: "image/svg+xml",
-        media: "(prefers-color-scheme: light)",
-      },
-      {
-        url: "/favicon-dark.svg",
-        sizes: "any",
-        type: "image/svg+xml",
-        media: "(prefers-color-scheme: dark)",
+        url: "/favicon.png",
+        sizes: "64x64",
+        type: "image/png",
       },
     ],
     apple: {
-      url: "/apple-touch-icon.svg",
-      type: "image/svg+xml",
+      url: "/apple-touch-icon.png",
+      type: "image/png",
       sizes: "180x180",
     },
   },
