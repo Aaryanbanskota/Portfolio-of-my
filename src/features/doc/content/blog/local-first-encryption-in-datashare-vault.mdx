@@ -1,0 +1,22 @@
+---
+title: Exploring local-first encryption in DataShare Vault
+description: Combining React, Supabase, Dexie/IndexedDB, and client-side encryption for privacy-conscious file sharing.
+image: /og/simple?title=DataShare%20Vault&description=React%2C%20Supabase%2C%20Dexie%2FIndexedDB%2C%20and%20client-side%20encryption
+createdAt: 2025-09-24
+updatedAt: 2025-09-24
+---
+
+## Why client-side encryption
+
+When users share files over the web, relying purely on transport security means the storage backend still sees raw payloads. With **DataShare Vault** (live at [nestbox.netlify.app](https://nestbox.netlify.app/)), I wanted to explore what a practical local-first and encrypted sharing workflow looks like right in the browser.
+
+## Architecture highlights
+
+- **React** for a responsive, minimal upload and vault interface.
+- **Dexie / IndexedDB** for persisting local metadata and offline-friendly state directly on the client.
+- **Client-side encryption** so sensitive payloads are encrypted before leaving the browser.
+- **Supabase** for reliable storage and sharing coordination.
+
+## Key takeaway
+
+Designing local-first workflows forces you to think carefully about key handling, browser storage limits, and UX feedback — and makes you appreciate how capable modern web APIs have become.

@@ -1,0 +1,22 @@
+---
+title: Building Ghost Console with Rust, React, and TypeScript
+description: Notes on architecting a local-first desktop developer platform for running, monitoring, and troubleshooting local projects.
+image: /og/simple?title=Building%20Ghost%20Console&description=Local-first%20desktop%20platform%20with%20Rust%2C%20React%2C%20and%20TypeScript
+createdAt: 2026-01-18
+updatedAt: 2026-01-18
+---
+
+## The problem with juggling local dev servers
+
+When working across multiple web apps, Python backends, and build watchers at the same time, terminal tabs quickly get chaotic. I wanted a single local-first desktop tool where I could start processes, inspect structured logs, watch resource metrics, and debug workflows without cloud lock-in.
+
+## Why Rust + React + TypeScript
+
+Pairing a Rust core with a React and TypeScript interface gives the best of both worlds:
+
+- **Rust** handles child process management, streaming stdout/stderr logs, file-system inspection, and low-overhead telemetry cleanly.
+- **React & TypeScript** power a responsive, keyboard-driven UI for switching projects, filtering logs, and triggering deployment checks.
+
+## What I’m focusing on next
+
+I’m continuing to refine process lifecycle controls, quick troubleshooting views, and smoother local workflow automation so everyday development feels effortless.
