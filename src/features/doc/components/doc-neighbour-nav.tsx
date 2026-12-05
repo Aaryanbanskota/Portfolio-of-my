@@ -27,7 +27,7 @@ export function DocNeighbourNav({
             variant="secondary"
             size="sm"
             nativeButton={false}
-            render={<Link href={`/components/${previous.slug}`} />}
+            render={<Link href={`/blog/${previous.slug}`} />}
           >
             <ArrowLeftIcon data-icon="inline-start" />
             <span className="sr-only">Previous: </span>
@@ -41,7 +41,7 @@ export function DocNeighbourNav({
             variant="secondary"
             size="sm"
             nativeButton={false}
-            render={<Link href={`/components/${next.slug}`} />}
+            render={<Link href={`/blog/${next.slug}`} />}
           >
             <span className="sr-only">Next: </span>
             <span className="truncate">{next.metadata.title}</span>

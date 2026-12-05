@@ -1,5 +1,8 @@
 import type { NextConfig } from "next"
 
+const isStaticExport =
+  process.env.CF_PAGES === "1" || process.env.STATIC_EXPORT === "1"
+
 const acceptsMarkdown = {
   type: "header" as const,
   key: "accept",
@@ -7,6 +10,7 @@ const acceptsMarkdown = {
 }
 
 const nextConfig: NextConfig = {
+  ...(isStaticExport ? { output: "export" as const } : {}),
   env: {
     BUILD_TIMESTAMP: new Date().toISOString(),
   },
@@ -20,6 +24,7 @@ const nextConfig: NextConfig = {
     agentUpgrade: "latest",
   },
   images: {
+    ...(isStaticExport ? { unoptimized: true } : {}),
     remotePatterns: [
       {
         protocol: "https",
@@ -37,66 +42,70 @@ const nextConfig: NextConfig = {
           },
         }
       : undefined,
-  async redirects() {
-    return [
-      {
-        source: "/llms-full.txt",
-        destination: "/llms.txt",
-        permanent: true,
-      },
-      {
-        source: "/:doc(awards|certifications).md",
-        destination: "/recognition.md",
-        permanent: true,
-      },
-      {
-        source: "/blog/:slug.mdx",
-        destination: "/blog/:slug.md",
-        permanent: true,
-      },
-    ]
-  },
-  async rewrites() {
-    return {
-      beforeFiles: [
-        {
-          source: "/blog/:slug.md",
-          destination: "/doc.md/:slug",
+  ...(isStaticExport
+    ? {}
+    : {
+        async redirects() {
+          return [
+            {
+              source: "/llms-full.txt",
+              destination: "/llms.txt",
+              permanent: true,
+            },
+            {
+              source: "/:doc(awards|certifications).md",
+              destination: "/recognition.md",
+              permanent: true,
+            },
+            {
+              source: "/blog/:slug.mdx",
+              destination: "/blog/:slug.md",
+              permanent: true,
+            },
+          ]
         },
-        {
-          source: "/blog/:slug",
-          destination: "/doc.md/:slug",
-          has: [acceptsMarkdown],
+        async rewrites() {
+          return {
+            beforeFiles: [
+              {
+                source: "/blog/:slug.md",
+                destination: "/doc.md/:slug",
+              },
+              {
+                source: "/blog/:slug",
+                destination: "/doc.md/:slug",
+                has: [acceptsMarkdown],
+              },
+              {
+                source: "/index.md",
+                destination: "/llms.txt",
+              },
+              {
+                source: "/",
+                destination: "/llms.txt",
+                has: [acceptsMarkdown],
+              },
+            ],
+            afterFiles: [
+              {
+                source: "/rss",
+                destination: "/blog/rss",
+              },
+            ],
+            fallback: [
+              {
+                source: "/doc.md/:slug",
+                destination: "/not-found.md",
+              },
+              {
+                source: "/:path*",
+                destination: "/not-found.md",
+                has: [acceptsMarkdown],
+              },
+            ],
+          }
         },
-        {
-          source: "/index.md",
-          destination: "/llms.txt",
-        },
-        {
-          source: "/",
-          destination: "/llms.txt",
-          has: [acceptsMarkdown],
-        },
-      ],
-      afterFiles: [
-        {
-          source: "/rss",
-          destination: "/blog/rss",
-        },
-      ],
-      fallback: [
-        {
-          source: "/doc.md/:slug",
-          destination: "/not-found.md",
-        },
-        {
-          source: "/:path*",
-          destination: "/not-found.md",
-          has: [acceptsMarkdown],
-        },
-      ],
-    }
-  },
+      }),
 }
 
 export default nextConfig

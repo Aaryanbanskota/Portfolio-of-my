@@ -12,12 +12,13 @@ const geistMonoRegular = readFileSync(
   join(process.cwd(), "src/assets/fonts/GeistMono-Regular.ttf")
 )
 
-export async function GET(request: Request) {
-  const { searchParams } = new URL(request.url)
+export const revalidate = false
+export const dynamic = "force-static"
 
-  const title = clampParam(searchParams.get("title"), 160, "Aaryan Banskota")
+export async function GET() {
+  const title = clampParam(null, 160, "Aaryan Banskota")
   const description = clampParam(
-    searchParams.get("description"),
+    null,
     320,
     "Software Developer • Full-Stack & Mobile Development"
   )

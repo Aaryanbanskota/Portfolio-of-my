@@ -12,15 +12,12 @@ const geistSemiBold = readFileSync(
   join(process.cwd(), "src/assets/fonts/Geist-SemiBold.ttf")
 )
 
-export async function GET(request: Request) {
-  const { searchParams } = new URL(request.url)
+export const revalidate = false
+export const dynamic = "force-static"
 
-  const domain = clampParam(
-    searchParams.get("domain"),
-    120,
-    "aaryanbanskota.pages.dev"
-  )
-  const isForSale = searchParams.get("sale") === "true"
+export async function GET() {
+  const domain = clampParam(null, 120, "aaryanbanskota.pages.dev")
+  const isForSale = false
 
   return new ImageResponse(
     <div tw="flex text-black bg-white w-full h-full p-16">

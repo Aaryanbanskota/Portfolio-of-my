@@ -1,0 +1,9 @@
+/llms-full.txt /llms.txt 301
+/awards.md /recognition.md 301
+/certifications.md /recognition.md 301
+/index.md /llms.txt 200
+/rss /blog/rss 200
+/blog/welcome.md /doc.md/welcome 200
+/blog/building-ghost-console-with-rust-and-react.md /doc.md/building-ghost-console-with-rust-and-react 200
+/blog/winning-godavari-hacks-with-afnocare.md /doc.md/winning-godavari-hacks-with-afnocare 200
+/blog/local-first-encryption-in-datashare-vault.md /doc.md/local-first-encryption-in-datashare-vault 200
